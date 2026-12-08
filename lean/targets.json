@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-030245-C9D1-PtaszynskiThermalHeatKurtosis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Ptaszyński’s conjecture in §III A, item 3, Eq. (19) of arXiv:2204.08421v4 states that the steady-state heat-current kurtosis in a finite classical Markov network driven solely by temperature differences is nonnegative. For any counted bath, let $c_m=\\chi^{(m)}(0)$ be the scaled cumulants of the heat delivered to that bath. Whenever $c_2>0$, must $\\mathcal K^h=c_4/c_2\\ge 0$ hold?",
+          "title": "Ptaszyński’s conjecture on nonnegative heat-current kurtosis under temperature driving",
+          "value": "The sign bound would allow negative steady-state heat-current kurtosis to diagnose driving forces beyond temperature differences in this finite classical setting."
+        },
+        "zh": {
+          "statement": "Ptaszyński 在 arXiv:2204.08421v4 第 III A 节第 3 项式 (19) 提出，完全由温差驱动的有限经典 Markov 网络，其稳态热流峰度总是非负。对任一选定的热浴，令 $c_m=\\chi^{(m)}(0)$ 为流入该热浴的热量的标度累积量。只要 $c_2>0$，是否总有 $\\mathcal K^h=c_4/c_2\\ge 0$？",
+          "title": "Ptaszyński 的纯温差驱动热流峰度非负猜想",
+          "value": "若此符号界成立，有限经典网络中负的稳态热流峰度就可用于诊断温差以外的驱动力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "§III A, item 3, Eq. (19), p. 3",
+        "path": "README.md",
+        "prior_credit": "Krzysztof Ptaszyński proposed Eq. (19) and reported numerical evidence. The TrureTuring contributors to issue #22747 supplied the exact six-state two-bath counterexample and certified its thermal rates, determinant and cumulants. Their fixed Lean theorem refutes a formulation that also asserts branch existence. The registered target states the sign inequality for the spectral branch.",
+        "revision": "727ec287eb625c09dde2e5ca1cbd06c20307ab6e",
+        "sha256": "992f780700053916eac835e45b758be2ef12c244e293fe9653cb198205bd0b96"
+      },
+      "state": "preparing",
+      "target_digest": "3ba1052377b94053b7640f5a205688470df423e844c3dd3bc91ba942b54596a2"
+    }
+  }
 }
