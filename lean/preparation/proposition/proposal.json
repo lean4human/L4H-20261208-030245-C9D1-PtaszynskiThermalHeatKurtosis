@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use a finite nonempty state set, finitely many baths at positive inverse temperatures, fixed state energies, and nonnegative bath-resolved off-diagonal jump rates.",
+      "id": "thermal-network",
+      "lean_fragment": "(∀ a i j, i ≠ j → 0 ≤ q a i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each present edge has a reverse edge in the same bath.",
+      "id": "local-detailed-balance",
+      "lean_fragment": "(0 < q a i j ↔ 0 < q a j i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "keep all other contributions at zero counting field, and use the escape diagonal of the untilted column generator.",
+      "id": "counted-heat",
+      "lean_fragment": "else -∑ k, if k = i then 0 else ∑ a, q a i k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the dominant real characteristic root $\\chi$ with $\\chi(0)=0$ and four continuous derivatives at zero",
+      "id": "dominant-root",
+      "lean_fragment": "χ 0 = 0 ∧ ContDiffAt ℝ 4 χ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever $c_2>0$, must $\\mathcal K^h=c_4/c_2\\ge 0$ hold?",
+      "id": "scaled-kurtosis",
+      "lean_fragment": "0 < iteratedDeriv 2 χ 0 → 0 ≤ iteratedDeriv 4 χ 0 / iteratedDeriv 2 χ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-727ec287eb625c09dde2e5ca1cbd06c20307ab6e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records Eq. (19) with the counted-bath generator, local detailed balance, the normalized spectral branch, and the positive-variance domain of the ratio.",
+      "credit": "Krzysztof Ptaszyński proposed Eq. (19), gave the spectral formulation in §III D, and reported numerical evidence. The TrureTuring contributors to issue #22747 supplied the exact six-state thermal witness.",
+      "motivation": "The sign bound would make negative scaled heat-current kurtosis a diagnostic for driving forces beyond temperature differences in finite classical networks.",
+      "statement": "Ptaszyński’s conjecture in §III A, item 3, Eq. (19) of arXiv:2204.08421v4 states that the steady-state heat-current kurtosis in a finite classical Markov network driven solely by temperature differences is nonnegative. For any counted bath, let $c_m=\\chi^{(m)}(0)$ be the scaled cumulants of the heat delivered to that bath. Whenever $c_2>0$, must $\\mathcal K^h=c_4/c_2\\ge 0$ hold?",
+      "title": "Ptaszyński’s conjecture on nonnegative heat-current kurtosis under temperature driving"
+    },
+    "zh": {
+      "contribution": "冻结命题用单浴热流的倾斜生成元、逐浴局部细致平衡和归一化的谱分支表述式 (19)，并在方差为正时定义峰度比。",
+      "credit": "Krzysztof Ptaszyński 提出式 (19)，在第 III D 节给出谱计算并报告数值检验。TrureTuring 第 22747 号议题的贡献者给出了精确的六态热网络见证。",
+      "motivation": "若该符号界成立，有限经典网络中负的稳态热流峰度就能用来识别温差以外的驱动力。",
+      "statement": "Ptaszyński 在 arXiv:2204.08421v4 第 III A 节第 3 项式 (19) 提出，完全由温差驱动的有限经典 Markov 网络，其稳态热流峰度总是非负。对任一选定的热浴，令 $c_m=\\chi^{(m)}(0)$ 为流入该热浴的热量的标度累积量。只要 $c_2>0$，是否总有 $\\mathcal K^h=c_4/c_2\\ge 0$？",
+      "title": "Ptaszyński 的纯温差驱动热流峰度非负猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-030245-C9D1-PtaszynskiThermalHeatKurtosis",
+  "review_scope": {
+    "boundary_cases": "Paired absent edges have zero off-diagonal rates and contribute nothing. Counting a bath requires at least one bath. Only positive variance admits the ratio.",
+    "correspondence": {
+      "conclusion": "The fourth scaled cumulant divided by the second is nonnegative for every admissible branch whose second cumulant is positive.",
+      "correspondence": "The paper defines k_ij as j to i. The formal q uses origin first, so the heat weight and detailed balance share the same sign convention, and the escape diagonal preserves column probability at zero field.",
+      "definitions": "Equations (4), (10), and (63)–(70) specify the cumulant ratio, bath-resolved rates, counted-bath tilt, dominant eigenvalue and normalized zero-field derivatives.",
+      "hypotheses": "Finite nonempty states, a selected bath among finitely many positive-temperature baths, fixed energies, nonnegative paired rates with local detailed balance, and a normalized root with the regularity and variance needed for the ratio.",
+      "reviewer": "site-review-P62LODpPzAkNwfTqxZSm7UGiJiPITZIhmRU3iSIwTgs",
+      "scope": "This registers Eq. (19) as a sign assertion for the spectral branch in §III D. Eq. (20) and the winding-current bounds concern separate assertions.",
+      "source_statement": "arXiv:2204.08421v4, §III A item 3, Eq. (19), p. 3, asserts nonnegative steady-state heat-current kurtosis in classical Markovian systems driven solely by temperature differences."
+    },
+    "dependencies": "The exact Lean statement uses Mathlib matrix determinants, real exponential and differentiability. TrureTuring is attribution and a dependency of the separate proposed disproof.",
+    "domains": "Fin N and Fin L represent states and baths. Energies, inverse temperatures, off-diagonal rates and the counted field are real, with c in Fin L picking one bath.",
+    "nonvacuity": "A two-bath six-state ring carries heat between baths, satisfies the stated local balance law, and realizes a normalized greatest real characteristic root with c₂ = 3581/2401.",
+    "preparer": "site-publication-727ec287eb625c09dde2e5ca1cbd06c20307ab6e",
+    "reviewer": "site-review-P62LODpPzAkNwfTqxZSm7UGiJiPITZIhmRU3iSIwTgs",
+    "source_sha256": "992f780700053916eac835e45b758be2ef12c244e293fe9653cb198205bd0b96",
+    "target_digest": "3ba1052377b94053b7640f5a205688470df423e844c3dd3bc91ba942b54596a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krzysztof Ptaszyński"
+    ],
+    "locator": "§III A, item 3, Eq. (19), p. 3",
+    "path": "README.md",
+    "prior_credit": "Krzysztof Ptaszyński proposed Eq. (19) and reported numerical evidence. The TrureTuring contributors to issue #22747 supplied the exact six-state two-bath counterexample and certified its thermal rates, determinant and cumulants. Their fixed Lean theorem refutes a formulation that also asserts branch existence. The registered target states the sign inequality for the spectral branch.",
+    "revision": "727ec287eb625c09dde2e5ca1cbd06c20307ab6e",
+    "sha256": "992f780700053916eac835e45b758be2ef12c244e293fe9653cb198205bd0b96"
+  },
+  "source_digest": "992f780700053916eac835e45b758be2ef12c244e293fe9653cb198205bd0b96",
+  "sources": {
+    "README.md": {
+      "sha256": "992f780700053916eac835e45b758be2ef12c244e293fe9653cb198205bd0b96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas\nimport Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen scoped BigOperators Matrix\n\n/-- Bath-resolved local detailed balance for rates directed from `i` to `j`. -/\ndef PtaszynskiThermal.DetailedBalance {N L : ℕ} (E : Fin N → ℝ) (β : Fin L → ℝ)\n    (q : Fin L → Fin N → Fin N → ℝ) : Prop :=\n  ∀ a i j, i ≠ j →\n    (0 < q a i j ↔ 0 < q a j i) ∧\n      (0 < q a i j → q a i j / q a j i = Real.exp (β a * (E i - E j)))\n\n/-- Heat delivered to bath `c` at a jump `j → i` is `E j - E i`. -/\nnoncomputable def PtaszynskiThermal.tilt {N L : ℕ} (E : Fin N → ℝ)\n    (q : Fin L → Fin N → Fin N → ℝ) (c : Fin L) (t : ℝ) :\n    Matrix (Fin N) (Fin N) ℝ :=\n  fun i j =>\n    if i ≠ j then\n      ∑ a, q a j i * (if a = c then Real.exp (-t * (E i - E j)) else 1)\n    else -∑ k, if k = i then 0 else ∑ a, q a i k\n\n/-- The dominant real characteristic root and the regularity used for its cumulants. -/\ndef PtaszynskiThermal.IsSCGF {N L : ℕ} (E : Fin N → ℝ)\n    (q : Fin L → Fin N → Fin N → ℝ) (c : Fin L) (χ : ℝ → ℝ) : Prop :=\n  χ 0 = 0 ∧ ContDiffAt ℝ 4 χ 0 ∧\n    ∀ t, Matrix.det (χ t • (1 : Matrix (Fin N) (Fin N) ℝ) -\n      PtaszynskiThermal.tilt E q c t) = 0 ∧\n      ∀ z : ℝ, Matrix.det (z • (1 : Matrix (Fin N) (Fin N) ℝ) -\n        PtaszynskiThermal.tilt E q c t) = 0 → z ≤ χ t\n\n/-- Ptaszyński, arXiv:2204.08421v4, §III A item 3, Eq. (19). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N L : ℕ) (E : Fin N → ℝ) (β : Fin L → ℝ)\n    (q : Fin L → Fin N → Fin N → ℝ) (c : Fin L),\n    0 < N →\n    (∀ a, 0 < β a) →\n    (∀ a i j, i ≠ j → 0 ≤ q a i j) →\n    PtaszynskiThermal.DetailedBalance E β q →\n    ∀ χ : ℝ → ℝ, PtaszynskiThermal.IsSCGF E q c χ →\n      0 < iteratedDeriv 2 χ 0 → 0 ≤ iteratedDeriv 4 χ 0 / iteratedDeriv 2 χ 0\n",
+    "state": "preparing",
+    "target_digest": "3ba1052377b94053b7640f5a205688470df423e844c3dd3bc91ba942b54596a2"
+  },
+  "target_id": "proposition"
+}

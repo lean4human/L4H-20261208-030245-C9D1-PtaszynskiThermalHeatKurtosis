@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A chosen c in Fin L excludes L = 0. Diagonal rates are ignored. Equal inverse temperatures are also allowed.",
+      "clause": "thermal-network",
+      "conclusion": "The assertion concerns heat fluctuations in a finite thermal continuous-time Markov generator constructed from these rates.",
+      "definitions": "E supplies fixed state energies, β supplies positive inverse temperatures, and q is indexed first by bath and then by origin and destination.",
+      "dependencies": "The finite sums and matrix definitions are in the target with Mathlib. Equations (63)–(65) set the source convention.",
+      "hypotheses": "N is positive, each inverse temperature is positive, and all off-diagonal transition rates are nonnegative.",
+      "nonvacuity": "The witness has six states and two baths at inverse temperatures log 2 and log 8.",
+      "quantifiers": "The proposition ranges over every finite nonempty state set and every finite bath set with a chosen bath. Fin N and Fin L give enumerations without imposing a topology.",
+      "scope_and_credit": "The model is the finite classical system of §III D, with no independent work or chemical-potential drive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ratio condition is used on present edges, which also gives the cross-multiplied identity on paired zero rates.",
+      "clause": "local-detailed-balance",
+      "conclusion": "The directed convention is Eq. (66) after exchanging the paper’s destination-first indices.",
+      "definitions": "For the directed rate q a i j from i to j the ratio to q a j i is exp(β a · (E i − E j)).",
+      "dependencies": "Real.exp expresses the Boltzmann factor. The frozen target requires no upstream thermal theorem as a premise.",
+      "hypotheses": "On a positive edge both directions are positive. Off-diagonal rates with absent paired support are both zero.",
+      "nonvacuity": "Each edge in the explicit six-state ring has its reverse. Its uphill/downhill ratios are 1/2 and 1/8 for the two baths.",
+      "quantifiers": "Every bath and ordered pair of distinct states obeys the support and ratio conditions.",
+      "scope_and_credit": "The local detailed-balance law is from the author’s Eq. (66), p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The escape diagonal stays at zero counting field even when the off-diagonal counted terms are tilted.",
+      "clause": "counted-heat",
+      "conclusion": "At field zero, the negative diagonal is the sum of rates leaving the column state, so each column sums to zero.",
+      "definitions": "Entry (i,j) receives rates from j to i. Only the counted bath contributes exp(−t · (E i − E j)).",
+      "dependencies": "Equations (63)–(67) determine the construction. Their explicit j-to-i convention and column probability conservation determine the index order on the diagonal.",
+      "hypotheses": "Heat delivered to the bath on a transition j to i is E j − E i. Other bath contributions have weight one.",
+      "nonvacuity": "In the witness the cold-bath downhill transitions contribute positive counted heat and their reverses contribute negative heat.",
+      "quantifiers": "The definition fixes a bath c and evaluates a matrix for each real field t on every pair of finite states.",
+      "scope_and_credit": "The column escape sum resolves the reversed diagonal indices in the displays of Eqs. (64) and (67).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Branch existence for every input network is unnecessary to formulate the sign question. Degenerate inputs enter when they have such a branch and c₂ is positive.",
+      "clause": "dominant-root",
+      "conclusion": "Equations (68)–(70) take derivatives at zero of the normalized dominant eigenvalue specified in §III D.",
+      "definitions": "The characteristic determinant uses χ(t) times the identity minus the heat-tilted matrix.",
+      "dependencies": "For the witness, Perron–Frobenius for the irreducible tilted generator identifies the greatest real root with its dominant eigenvalue. The frozen Lean target uses the paper’s spectral characterization.",
+      "hypotheses": "The branch is normalized at field zero and is C⁴ there, which suffices to take the cumulants used in Eq. (19).",
+      "nonvacuity": "The six-state witness is irreducible. Its characteristic equation admits a greatest real root for every field and a smooth branch at zero.",
+      "quantifiers": "For every real field the chosen branch is a characteristic root and bounds all real roots above.",
+      "scope_and_credit": "The spectral prescription is §III D, p. 6. The standalone construction in the candidate addresses the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The variance-zero case gives no defined ratio. Eq. (20) treats skewness for a single temperature difference.",
+      "clause": "scaled-kurtosis",
+      "conclusion": "The fixed proposition asserts the nonnegative direction in Eq. (19). A negative six-state value suffices to refute it.",
+      "definitions": "The cumulants are the second and fourth derivatives at zero, and the scaled kurtosis is their fourth-to-second ratio.",
+      "dependencies": "Equations (4) and (10), p. 2, define the ratio and derivatives. The Lean adapter independently constructs the branch needed by the exact frozen implication.",
+      "hypotheses": "The strictly positive second derivative is the positive-variance domain in which the quotient is defined as in Eq. (4).",
+      "nonvacuity": "Independent exact determinant and derivative calculations give c₂ = 3581/2401 and c₄ = −113056891/1129900996.",
+      "quantifiers": "For any thermal input and counted bath the assertion applies to every spectral branch of the stated kind with positive second cumulant.",
+      "scope_and_credit": "Ptaszyński posed Eq. (19) and reported numerical checks. TrureTuring issue #22747 provides the six-state determinant and derivative certificate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c463de3b520d4e46229c1181fc2a987a87377e1f6f2c7bd0ff391289c1b12ff",
+  "repository": "lean4human/L4H-20261208-030245-C9D1-PtaszynskiThermalHeatKurtosis",
+  "reviewer_operation": "site-review-P62LODpPzAkNwfTqxZSm7UGiJiPITZIhmRU3iSIwTgs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese frozen readings identify Eq. (19) and the same finite thermal model. The source anchors cover the network and temperatures, paired detailed balance, counted heat and exit rates, normalized dominant spectral branch, and the positive-variance sign conclusion. Section III D gives a numerical screen for Eq. (19); the counterexamples discussed in §IV A and §IV B use dynamics or forces beyond its hypotheses. The exact six-state witness directly contradicts the registered inequality.",
+  "source_digest": "992f780700053916eac835e45b758be2ef12c244e293fe9653cb198205bd0b96",
+  "target_id": "proposition"
+}
